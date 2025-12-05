@@ -1,6 +1,7 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:meta/meta.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:waay/features/quiz/data/repositories/quiz_repository.dart';
 
 part 'auth_state.dart';
@@ -9,7 +10,11 @@ class AuthCubit extends Cubit<AuthState> {
   AuthCubit() : super(AuthInitial());
   QuizRepository quizRepository = QuizRepository();
 
+
   void logIn(String username, String nationalId) async {
+    final prefs = await SharedPreferences.getInstance();
+
+
     emit(LogInLoading());
     try {
       if(username.isEmpty && nationalId.isEmpty) {
@@ -32,6 +37,8 @@ class AuthCubit extends Cubit<AuthState> {
         emit(LogInError(message: "اسم المستخدم غير صحيح"));
          return;
       }
+      await prefs.setBool('isLoggedIn', true);
+      await prefs.setInt('userId', user['id']);
       emit(LogInSuccess(userId: user['id']));
       }
       catch (e) {
@@ -41,6 +48,8 @@ class AuthCubit extends Cubit<AuthState> {
 
 
   void signUp(String username, String nationalId, String confirmNationalId) async {
+
+    final prefs = await SharedPreferences.getInstance();
     emit(SignUpLoading());
     try {
       if(username.isEmpty && nationalId.isEmpty && confirmNationalId.isEmpty) {
@@ -69,6 +78,8 @@ class AuthCubit extends Cubit<AuthState> {
         return;
       }
       final newUserId = await quizRepository.addUser(username, nationalId);
+      await prefs.setBool('isLoggedIn', true);
+      await prefs.setInt('userId', newUserId);
       emit(SignUpSuccess(userId: newUserId));
     } catch (e) {
       emit(SignUpError(message: "حدث خطأ ما"));

@@ -134,45 +134,190 @@ class QuizRepository {
   //   final db = await database;
   //   db.close();
   // }
+  List<String> generateDateOptions() {
+    final now = DateTime.now();
+
+    String formatDate(DateTime dt) {
+      final d = dt.day;
+      final m = dt.month;
+      final y = dt.year;
+      return toArabicDigits('$d/$m/$y');
+    }
+
+    final today       = formatDate(now);
+    final yesterday   = formatDate(now.subtract(Duration(days: 1)));
+    final tomorrow    = formatDate(now.add(Duration(days: 1)));
+    final twoDaysAgo  = formatDate(now.subtract(Duration(days: 2)));
+
+    List<String> options = [today, yesterday, tomorrow, twoDaysAgo];
+    options.shuffle();
+    return options;
+  }
+  String toArabicDigits(String input) {
+    const english = '0123456789';
+    const arabic  = '٠١٢٣٤٥٦٧٨٩';
+
+    return input.split('').map((ch) {
+      final idx = english.indexOf(ch);
+      if (idx >= 0) return arabic[idx];
+      return ch;
+    }).join();
+  }
+  int getCorrectDateIndex(List<String> options) {
+    final now = DateTime.now();
+    final todayEnglish = "${now.day}/${now.month}/${now.year}";
+    final todayArabic = toArabicDigits(todayEnglish);
+    return options.indexOf(todayArabic);
+  }
+  late final dateOptions = generateDateOptions();
+
 
   List<Question> getQuestions() {
+
     return [
+
       Question(
         id: 1,
-        text: 'ما هو يوم الأسبوع اليوم؟',
-        options: ['الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس'],
-        correctIndex:
-            1, // Assuming Tuesday for demo, logic should handle "Today" dynamically if real, but static for now
+        text: "ما هو تاريخ اليوم؟",
+        options: dateOptions,
+        correctIndex: getCorrectDateIndex(dateOptions),
+        isImageQuestion: false,
       ),
+
       Question(
         id: 2,
-        text: 'ما هو الشهر الحالي؟',
-        options: ['سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],
-        correctIndex: 1,
+        text: "ما الحيوان الموجود في الصورة؟",
+        questionImage: "assets/images/q1.png",
+        options: ["وحيد القرن", "فرس النهر", "الجاموس", "الثور"],
+        correctIndex: 0,
+        isImageQuestion: true,
       ),
+
       Question(
         id: 3,
-        text: 'ما هي عاصمة مصر؟',
-        options: ['الإسكندرية', 'القاهرة', 'الجيزة', 'أسوان'],
-        correctIndex: 1,
+        text: "ما أوجه التشابه بين التفاحة والبرتقالة؟",
+        options: [
+          "كلاهما فواكه",
+          "كلاهما حيوانات",
+          "كلاهما أدوات",
+          "كلاهما مركبات"
+        ],
+        correctIndex: 0,
+        isImageQuestion: false,
       ),
+
       Question(
         id: 4,
-        text: 'كم عدد أيام السنة؟',
-        options: ['360', '365', '366', '350'],
-        correctIndex: 1,
+        text: "كم عدد أرباع الجنيه في 5.75؟",
+        options: ["23", "25", "21", "28"],
+        correctIndex: 0,
+        isImageQuestion: false,
       ),
+
       Question(
         id: 5,
-        text: 'من هو أول الخلفاء الراشدين؟',
-        options: [
-          'عمر بن الخطاب',
-          'علي بن أبي طالب',
-          'أبو بكر الصديق',
-          'عثمان بن عفان',
-        ],
-        correctIndex: 2,
+        text: "أنت تشتري بقالة بقيمة 3.25، كم يتبقى من 5 جنيهات؟",
+        options: ["1.75", "2.25", "1.50", "1.00"],
+        correctIndex: 0,
+        isImageQuestion: false,
       ),
+
+      Question(
+        id: 6,
+        text: "اختر الشكل المشابه للشكل التالي:",
+        questionImage: "assets/images/q2.png",
+        optionImages: [
+          "assets/images/22.png",
+          "assets/images/a2.png",
+          "assets/images/23.png",
+          "assets/images/24.png",
+        ],
+        options: ["", "", "", ""],
+        correctIndex: 1,
+        isImageQuestion: true,
+      ),
+
+      Question(
+        id: 7,
+        text: "أي ساعة مضبوطة لعشر دقائق قبل الحادية عشرة؟",
+        optionImages: [
+          "assets/images/33.png",
+          "assets/images/34.png",
+          "assets/images/a3.png",
+          "assets/images/35.png",
+        ],
+        options: ["", "", "", ""],
+        correctIndex: 2,
+        isImageQuestion: true,
+      ),
+
+      Question(
+        id: 8,
+        text: "أي من المجموعات التالية تحتوي على أكثر من دولة واحدة؟",
+        options: [
+          "فرنسا – كندا – اليابان – ألمانيا",
+          "إسبانيا – فرنسا – بلجيكا – هولندا",
+          "اليونان – السودان – الصين – مصر",
+          "جميع ما سبق"
+        ],
+        correctIndex: 3,
+        isImageQuestion: false,
+      ),
+
+      Question(
+        id: 9,
+        text: "شطب ضلع واحد فقط ليبقى 5 مربعات:",
+        questionImage: "assets/images/q4.png",
+        optionImages: [
+          "assets/images/a4.png",
+          "assets/images/44.png",
+          "assets/images/45.png",
+          "assets/images/46.png",
+        ],
+        options: ["", "", "", ""],
+        correctIndex: 0,
+        isImageQuestion: true,
+      ),
+
+      Question(
+        id: 10,
+        text: "شطب خطين ليبقى 3 مثلثات:",
+        optionImages: [
+          "assets/images/55.png",
+          "assets/images/56.png",
+          "assets/images/57.png",
+          "assets/images/a5.png",
+
+        ],
+        options: ["", "", "", ""],
+        correctIndex: 3,
+        isImageQuestion: true,
+      ),
+
+      Question(
+        id: 11,
+        text: "وصل خطًا من دائرة إلى أخرى من 1 إلى 6:",
+        questionImage: "assets/images/q6.png",
+        optionImages: [
+          "assets/images/66.png",
+          "assets/images/67.png",
+          "assets/images/68.png",
+          "assets/images/a6.jpg",
+        ],
+        options: ["", "", "", ""],
+        correctIndex: 3,
+        isImageQuestion: true,
+      ),
+
+      Question(
+        id: 12,
+        text: "اختر الإجابة المتفق عليها:",
+        options: ["أحسنت", "انتهت الأسئلة", "لقد انتهيت", "بالتوفيق"],
+        correctIndex: 2,
+        isImageQuestion: false,
+      ),
+
     ];
   }
+
 }

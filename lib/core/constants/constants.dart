@@ -2,7 +2,7 @@ class AppConstants {
   static const String appName = 'اختبار الذاكرة'; // Memory Test
   static const String welcomeTitle = 'مرحباً بك ';
   static const String welcomeSubtitle =
-      'اختبر ذاكرتك مع تقييمنا الشامل المكون من 11 سؤالاً';
+      'اختبر ذاكرتك مع تقييمنا الشامل المكون من 12 سؤالاً';
   static const String startTest = 'بدء الاختبار';
   static const String viewHistory = 'عرض السجل';
   static const String next = 'التالي';
@@ -16,7 +16,7 @@ class AppConstants {
   // Info Cards
   static const String instant = 'فوري';
   static const String duration = '5~ دقائق';
-  static const String questionCount = '11 أسئلة';
+  static const String questionCount = '12 أسئلة';
 
   // Auth
   static const String appNameAuth =
@@ -24,7 +24,7 @@ class AppConstants {
   static const String appNameAuthAr = 'تطبيق وعي';
   static const String login = 'تسجيل الدخول';
   static const String register = 'إنشاء حساب';
-  static const String username = 'اسم المستخدم';
+  static const String username = ' اسم المستخدم ثنائي';
   static const String nationalId = 'الرقم القومي';
   static const String confirmNationalId = 'تأكيد الرقم القومي';
   static const String dontHaveAccount = 'ليس لديك حساب؟';

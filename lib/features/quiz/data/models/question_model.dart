@@ -1,16 +1,24 @@
 class Question {
   final int id;
   final String text;
+  final String? questionImage;
+  final List<String>? optionImages;
   final List<String> options;
   final int correctIndex;
+  final bool isImageQuestion;
 
   Question({
     required this.id,
     required this.text,
+    this.questionImage,
+    this.optionImages,
     required this.options,
     required this.correctIndex,
+    required this.isImageQuestion,
   });
 }
+
+
 
 class QuizResult {
   final int? id;

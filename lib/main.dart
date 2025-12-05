@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'core/theme/app_theme.dart';
-import 'features/auth/presentation/pages/login_screen.dart';
+import 'features/splash/presentation/pages/splash_screen.dart';
 
-void main() {
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const WaayApp());
+  runApp(WaayApp());
 }
 
 class WaayApp extends StatelessWidget {
-  const WaayApp({super.key});
+
+  const WaayApp({super.key,});
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +26,8 @@ class WaayApp extends StatelessWidget {
           GlobalWidgetsLocalizations.delegate,
           GlobalCupertinoLocalizations.delegate,
         ],
-        home: LoginScreen(),
+        home: SplashScreen(
+        ),
       ),
     );
   }

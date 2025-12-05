@@ -13,29 +13,22 @@ class Validator {
   /// Username Validation
   static String? validateUsername(String? username) {
     if (username == null || username.isEmpty) {
-      return 'إسم المستخدم مطلوب ';
+      return 'إسم المستخدم مطلوب';
     }
 
-    // Define a regular expression pattern for the username.
-    const pattern = r"^[a-zA-Z\u0600-\u06FF0-9_-]{3,20}$";
+    // اسم ثنائي (عربي أو إنجليزي) بين كل كلمة 3-20 حرف
+    const pattern =
+        r"^[a-zA-Z\u0600-\u06FF]{2,20}\s[a-zA-Z\u0600-\u06FF]{3,20}$";
 
-    // Create a RegExp instance from the pattern.
     final regex = RegExp(pattern);
 
-    // Use the hasMatch method to check if the username matches the pattern.
-    bool isValid = regex.hasMatch(username);
-
-    // Check if the username doesn't start or end with an underscore or hyphen.
-    if (isValid) {
-      isValid = !username.startsWith('_') && !username.startsWith('-') && !username.endsWith('_') && !username.endsWith('-');
-    }
-
-    if (!isValid) {
-      return 'إسم المستخدم غير صالح.';
+    if (!regex.hasMatch(username.trim())) {
+      return 'إسم المستخدم غير صالح';
     }
 
     return null;
   }
+
 
   /// National ID Validation
   static String? validateNationalID(String? id) {

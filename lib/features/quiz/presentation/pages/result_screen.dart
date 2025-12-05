@@ -19,16 +19,45 @@ class ResultScreen extends StatelessWidget {
     Color statusColor;
     IconData statusIcon;
 
-    if (percentage >= 80) {
+    if (percentage >= 75) {
+      // No cognitive impairment
       statusColor = AppTheme.successColor;
       statusIcon = Icons.sentiment_very_satisfied;
     } else if (percentage >= 50) {
+      // Mild cognitive impairment
       statusColor = AppTheme.warningColor;
       statusIcon = Icons.sentiment_neutral;
-    } else {
-      statusColor = AppTheme.errorColor;
+    } else if (percentage >= 25) {
+      // Moderate cognitive impairment
+      statusColor = Colors.orange;
       statusIcon = Icons.sentiment_dissatisfied;
+    } else {
+      // Severe cognitive impairment
+      statusColor = AppTheme.errorColor;
+      statusIcon = Icons.warning_amber_rounded;
     }
+
+    String cognitiveStatus;
+    String cognitiveMessage;
+
+    if (percentage >= 75) {
+      cognitiveStatus = "لا يوجد ضعف إدراكي";
+      cognitiveMessage =
+      "نتيجتك تشير لعدم وجود أي مشكلات معرفية حالية. ذاكرتك وأداؤك العقلي في المعدل الطبيعي. يُفضّل الاستمرار في نمط حياة صحي للحفاظ على صحتك الذهنية.";
+    } else if (percentage >= 50) {
+      cognitiveStatus = "ضعف إدراكي بسيط";
+      cognitiveMessage =
+      "نتيجتك تشير لعلامات بسيطة جدًا من التغيرات المعرفية. ننصح بالاهتمام بنمط الحياة الصحي، وتنشيط الذاكرة، والمتابعة الدورية لسلامة أدائك العقلي.";
+    } else if (percentage >= 25) {
+      cognitiveStatus = "ضعف إدراكي متوسط";
+      cognitiveMessage =
+      "نتيجتك تشير لوجود بعض الصعوبات المتوسطة في الذاكرة أو التركيز. يُفضّل استشارة مختص لإجراء تقييم أدق، والمتابعة المبكرة تساعد في تحسين النتائج.";
+    } else {
+      cognitiveStatus = "ضعف إدراكي شديد";
+      cognitiveMessage =
+      "نتيجتك تشير لوجود علامات واضحة تستدعي تقييمًا طبيًا متخصصًا في أقرب وقت. التدخل المبكر مهم جدًا لدعم الحالة وتحسين القدرة على التعايش.";
+    }
+
 
     return Scaffold(
       body: SafeArea(
@@ -112,8 +141,8 @@ class ResultScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 24),
-                const Text(
-                  'فكر في استشارة أخصائي رعاية صحية\nللحصول على تقييم شامل.',
+                 Text(
+                  cognitiveMessage,
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: AppTheme.secondaryTextColor,

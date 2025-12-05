@@ -1,3 +1,4 @@
+import 'package:awesome_snackbar_content/awesome_snackbar_content.dart';
 import 'package:flutter/material.dart';
 import '../../../../core/constants/constants.dart';
 import '../../../../core/theme/app_theme.dart';
@@ -9,7 +10,7 @@ import 'result_screen.dart';
 
 class QuestionScreen extends StatefulWidget {
   final int userId;
-   const QuestionScreen({required this.userId ,super.key});
+  const QuestionScreen({required this.userId, super.key});
 
   @override
   State<QuestionScreen> createState() => _QuestionScreenState();
@@ -61,12 +62,14 @@ class _QuestionScreenState extends State<QuestionScreen> {
       // Quiz Completed
       final percentage = (_score / _questions.length) * 100;
       String status;
-      if (percentage >= 80) {
-        status = 'ممتاز';
-      } else if (percentage >= 50) {
-        status = 'جيد';
+      if (percentage >= 75) {
+        status = 'لا يوجد ضعف إدراكي';
+      } else if (percentage >= 50 && percentage < 75) {
+        status = 'ضعف بسيط';
+      } else if (percentage >= 25 && percentage < 50) {
+        status = 'ضعف متوسط';
       } else {
-        status = 'يحتاج للتحسين';
+        status = 'ضعف شديد';
       }
 
       final result = QuizResult(
@@ -82,7 +85,10 @@ class _QuestionScreenState extends State<QuestionScreen> {
       if (mounted) {
         Navigator.pushReplacement(
           context,
-          MaterialPageRoute(builder: (context) => ResultScreen(result: result,userId: widget.userId,)),
+          MaterialPageRoute(
+            builder: (context) =>
+                ResultScreen(result: result, userId: widget.userId),
+          ),
         );
       }
     }
@@ -129,31 +135,90 @@ class _QuestionScreenState extends State<QuestionScreen> {
                 borderRadius: BorderRadius.circular(4),
               ),
               const SizedBox(height: 40),
-              Text(
-                question.text,
-                style: const TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.bold,
-                  height: 1.3,
-                ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  SizedBox(
+                    width: question.questionImage != null ? 180 : 300,
+                    child: Text(
+                      question.text,
+                      style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        height: 1,
+                      ),
+                    ),
+                  ),
+                  if (question.questionImage != null)
+                    Image.asset(
+                      question.questionImage!,
+                      width: 130,
+                      height: 100,
+                      fit: BoxFit.fill,
+                    ),
+                ],
               ),
               const SizedBox(height: 32),
               Expanded(
-                child: ListView.builder(
-                  itemCount: question.options.length,
-                  itemBuilder: (context, index) {
-                    return OptionCard(
-                      text: question.options[index],
-                      isSelected: _selectedOptionIndex == index,
-                      onTap: () => _answerQuestion(index),
-                    );
-                  },
-                ),
+                child:
+                    question.isImageQuestion == true &&
+                        question.optionImages != null
+                    ? GridView.builder(
+                        shrinkWrap: true,
+                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 2,
+                          mainAxisSpacing: 12,
+                          crossAxisSpacing: 12,
+                        ),
+                        itemCount: question.optionImages!.length,
+                        itemBuilder: (context, index) {
+                          return OptionCard(
+                            text: question.text,
+                            isSelected: _selectedOptionIndex == index,
+                            onTap: () => _answerQuestion(index),
+                            isImage: true,
+                            imageUrl: question.optionImages![index],
+                          );
+                        },
+                      )
+                    : ListView.builder(
+                        itemCount: question.options.length,
+                        itemBuilder: (context, index) {
+                          return OptionCard(
+                            text: question.options[index],
+                            isSelected: _selectedOptionIndex == index,
+                            onTap: () => _answerQuestion(index),
+                          );
+                        },
+                      ),
               ),
               const SizedBox(height: 20),
               CustomButton(
                 text: AppConstants.next,
-                onPressed: _selectedOptionIndex != null ? _nextQuestion : null,
+                onPressed: () {
+                  if (_selectedOptionIndex != null) {
+                    _nextQuestion();
+                    if (_currentIndex == 4) {
+                      const snackBar = SnackBar(
+                        elevation: 0,
+                        behavior: SnackBarBehavior.floating,
+                        backgroundColor: Colors.transparent,
+                        content: AwesomeSnackbarContent(
+                          title: 'عند الانتهاء اختر لقد انتهيت ',
+                          message:
+                              '',
+                          contentType: ContentType.help,
+                        ),
+                      );
+
+                      ScaffoldMessenger.of(context)
+                        ..hideCurrentSnackBar()
+                        ..showSnackBar(snackBar);
+                    }
+                  } else {
+                    return;
+                  }
+                },
               ),
             ],
           ),

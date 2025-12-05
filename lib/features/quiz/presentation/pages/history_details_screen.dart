@@ -11,8 +11,6 @@ class HistoryDetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // In a real app, we might need to fetch the specific questions for this quiz ID.
-    // For now, we assume the static list of questions is what was used.
     final questions = QuizRepository().getQuestions();
 
     return Scaffold(
@@ -49,6 +47,30 @@ class HistoryDetailsScreen extends StatelessWidget {
                         fontWeight: FontWeight.bold,
                       ),
                     ),
+                    if (question.questionImage != null) ...[
+                      const SizedBox(height: 16),
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(12),
+                        child: Image.asset(
+                          question.questionImage!,
+                          height: 200,
+                          width: double.infinity,
+                          fit: BoxFit.cover,
+                          errorBuilder: (context, error, stackTrace) {
+                            return Container(
+                              height: 200,
+                              width: double.infinity,
+                              color: Colors.grey[200],
+                              child: const Icon(
+                                Icons.image_not_supported,
+                                size: 50,
+                                color: Colors.grey,
+                              ),
+                            );
+                          },
+                        ),
+                      ),
+                    ],
                     const SizedBox(height: 16),
                     ...List.generate(question.options.length, (optionIndex) {
                       final isSelected = userAnswerIndex == optionIndex;
@@ -97,15 +119,35 @@ class HistoryDetailsScreen extends StatelessWidget {
                         child: Row(
                           children: [
                             Expanded(
-                              child: Text(
-                                question.options[optionIndex],
-                                style: TextStyle(
-                                  color: textColor,
-                                  fontWeight: isSelected || isCorrectOption
-                                      ? FontWeight.bold
-                                      : FontWeight.normal,
-                                ),
-                              ),
+                              child:
+                                  question.optionImages != null &&
+                                      question.optionImages!.length >
+                                          optionIndex
+                                  ? ClipRRect(
+                                      borderRadius: BorderRadius.circular(8),
+                                      child: Image.asset(
+                                        question.optionImages![optionIndex],
+                                        height: 100,
+                                        fit: BoxFit.contain,
+                                        errorBuilder:
+                                            (context, error, stackTrace) {
+                                              return const Icon(
+                                                Icons.image_not_supported,
+                                                color: Colors.grey,
+                                              );
+                                            },
+                                      ),
+                                    )
+                                  : Text(
+                                      question.options[optionIndex],
+                                      style: TextStyle(
+                                        color: textColor,
+                                        fontWeight:
+                                            isSelected || isCorrectOption
+                                            ? FontWeight.bold
+                                            : FontWeight.normal,
+                                      ),
+                                    ),
                             ),
                             if (icon != null) Icon(icon, color: textColor),
                           ],

@@ -55,21 +55,19 @@ class _SignUpScreenState extends State<SignUpScreen> {
               key: _formKey,
               child: Column(
                 children: [
-                  const SizedBox(height: 20),
                   Container(
-                    width: 100,
-                    height: 100,
+                    width: 130,
+                    height: 120,
                     decoration: BoxDecoration(
                       color: AppTheme.primaryColor.withOpacity(0.1),
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(
-                      Icons.psychology,
-                      size: 50,
-                      color: AppTheme.primaryColor,
+                    child: const CircleAvatar(
+                      radius: 80,
+                      backgroundImage: AssetImage('assets/images/logo.jpg'),
                     ),
                   ),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: 12),
                   const Text(
                     AppConstants.createAccount,
                     style: TextStyle(

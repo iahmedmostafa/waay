@@ -23,11 +23,15 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
     user!=null ? userName = user['username'] : userName = '';
     setState(() {});
  }
+  String getFirstName(String fullName) {
+    return fullName.trim().split(' ')[0];
+  }
 
 
   @override
   Widget build(BuildContext context) {
     getUserName();
+    String name= getFirstName(userName);
     return Scaffold(
       body: SafeArea(
         child: Padding(
@@ -51,7 +55,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
               ),
               const SizedBox(height: 24),
                Text(
-                "مرحباً بك يا $userName 😊",
+                "مرحباً بك يا $name 😊",
                 style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 12),
@@ -69,8 +73,8 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
                   InfoCard(title: AppConstants.instant, subtitle: 'النتيجة', icon: Icons.check,),
-                  InfoCard(title: "5", subtitle: 'دقائق', icon: Icons.timer),
-                  InfoCard(title: "11", subtitle: 'أسئلة', icon: Icons.quiz),
+                  InfoCard(title: "15", subtitle: 'دقائق', icon: Icons.timer),
+                  InfoCard(title: "12", subtitle: 'أسئلة', icon: Icons.quiz),
                 ],
               ),
               const Spacer(),
