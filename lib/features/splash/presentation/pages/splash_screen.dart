@@ -56,7 +56,7 @@ class _SplashScreenState extends State<SplashScreen>
     // Setup animation
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 1500),
+      duration: const Duration(milliseconds: 1600),
     );
 
     _fadeAnimation = Tween<double>(begin: 1.0, end: 1.0)

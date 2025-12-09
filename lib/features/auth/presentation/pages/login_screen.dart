@@ -8,6 +8,8 @@ import '../../../quiz/presentation/pages/welcome_screen.dart';
 import '../../presentation/widgets/custom_text_field.dart';
 import '../../../quiz/presentation/widgets/custom_button.dart';
 import 'signup_screen.dart';
+import 'package:flutter/services.dart';
+import '../../../../core/utils/formatters/numeric_formatters.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -20,13 +22,13 @@ class _LoginScreenState extends State<LoginScreen> {
   final TextEditingController usernameController = TextEditingController();
   final TextEditingController nationalIdController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
- late AuthCubit _authCubit;
+  late AuthCubit _authCubit;
 
- @override
+  @override
   void initState() {
-   super.initState();
-   _authCubit = AuthCubit();
- }
+    super.initState();
+    _authCubit = AuthCubit();
+  }
 
   @override
   void dispose() {
@@ -82,7 +84,6 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   const SizedBox(height: 16),
 
-
                   /// National ID Field
                   CustomTextField(
                     label: AppConstants.nationalId,
@@ -90,6 +91,12 @@ class _LoginScreenState extends State<LoginScreen> {
                     isPassword: true,
                     controller: nationalIdController,
                     validator: Validator.validateNationalID,
+                    inputFormatters: [
+                      FilteringTextInputFormatter.allow(
+                        RegExp(r'[0-9\u0660-\u0669]'),
+                      ),
+                      ArabicToEnglishNumberFormatter(),
+                    ],
                   ),
                   const SizedBox(height: 32),
 
@@ -99,12 +106,16 @@ class _LoginScreenState extends State<LoginScreen> {
                         Navigator.pushReplacement(
                           context,
                           MaterialPageRoute(
-                            builder: (context) => WelcomeScreen(userId: state.userId),
+                            builder: (context) =>
+                                WelcomeScreen(userId: state.userId),
                           ),
                         );
                       } else if (state is LogInError) {
                         ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text(state.message!),backgroundColor: AppTheme.primaryColor,),
+                          SnackBar(
+                            content: Text(state.message!),
+                            backgroundColor: AppTheme.primaryColor,
+                          ),
                         );
                       }
                     },

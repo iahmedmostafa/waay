@@ -1,6 +1,7 @@
 import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart';
 import '../models/question_model.dart';
+import 'dart:math';
 
 class QuizRepository {
   static Database? _database;
@@ -48,11 +49,10 @@ class QuizRepository {
 
   Future<int> addUser(String username, String nationalId) async {
     final db = await database;
-    return await db.insert(
-      'users',
-      {'username': username, 'national_id': nationalId},
-      conflictAlgorithm: ConflictAlgorithm.ignore,
-    );
+    return await db.insert('users', {
+      'username': username,
+      'national_id': nationalId,
+    }, conflictAlgorithm: ConflictAlgorithm.ignore);
   }
 
   Future<Map<String, dynamic>?> getUserByNationalId(String nationalId) async {
@@ -72,20 +72,23 @@ class QuizRepository {
 
       return null; // User not found
     } catch (e) {
-      throw("Error in get User By NationalId: $e");
+      throw ("Error in get User By NationalId: $e");
     }
   }
-
 
   Future<Map<String, dynamic>?> getUserById(int id) async {
     try {
       final db = await database;
-      final res = await db.query('users', where: 'id = ?', whereArgs: [id], limit: 1);
+      final res = await db.query(
+        'users',
+        where: 'id = ?',
+        whereArgs: [id],
+        limit: 1,
+      );
       if (res.isNotEmpty) return res.first;
       return null;
     } on Exception catch (e) {
-      throw("Error in get User By Id: $e");
-
+      throw ("Error in get User By Id: $e");
     }
   }
 
@@ -144,18 +147,19 @@ class QuizRepository {
       return toArabicDigits('$d/$m/$y');
     }
 
-    final today       = formatDate(now);
-    final yesterday   = formatDate(now.subtract(Duration(days: 1)));
-    final tomorrow    = formatDate(now.add(Duration(days: 1)));
-    final twoDaysAgo  = formatDate(now.subtract(Duration(days: 2)));
+    final today = formatDate(now);
+    final yesterday = formatDate(now.subtract(Duration(days: 1)));
+    final tomorrow = formatDate(now.add(Duration(days: 1)));
+    final twoDaysAgo = formatDate(now.subtract(Duration(days: 2)));
 
     List<String> options = [today, yesterday, tomorrow, twoDaysAgo];
-    options.shuffle();
+    options.shuffle(Random(42));
     return options;
   }
+
   String toArabicDigits(String input) {
     const english = '0123456789';
-    const arabic  = '٠١٢٣٤٥٦٧٨٩';
+    const arabic = '٠١٢٣٤٥٦٧٨٩';
 
     return input.split('').map((ch) {
       final idx = english.indexOf(ch);
@@ -163,19 +167,18 @@ class QuizRepository {
       return ch;
     }).join();
   }
+
   int getCorrectDateIndex(List<String> options) {
     final now = DateTime.now();
     final todayEnglish = "${now.day}/${now.month}/${now.year}";
     final todayArabic = toArabicDigits(todayEnglish);
     return options.indexOf(todayArabic);
   }
+
   late final dateOptions = generateDateOptions();
 
-
   List<Question> getQuestions() {
-
     return [
-
       Question(
         id: 1,
         text: "ما هو تاريخ اليوم؟",
@@ -200,7 +203,7 @@ class QuizRepository {
           "كلاهما فواكه",
           "كلاهما حيوانات",
           "كلاهما أدوات",
-          "كلاهما مركبات"
+          "كلاهما مركبات",
         ],
         correctIndex: 0,
         isImageQuestion: false,
@@ -258,7 +261,7 @@ class QuizRepository {
           "فرنسا – كندا – اليابان – ألمانيا",
           "إسبانيا – فرنسا – بلجيكا – هولندا",
           "اليونان – السودان – الصين – مصر",
-          "جميع ما سبق"
+          "جميع ما سبق",
         ],
         correctIndex: 3,
         isImageQuestion: false,
@@ -287,7 +290,6 @@ class QuizRepository {
           "assets/images/56.png",
           "assets/images/57.png",
           "assets/images/a5.png",
-
         ],
         options: ["", "", "", ""],
         correctIndex: 3,
@@ -316,8 +318,6 @@ class QuizRepository {
         correctIndex: 2,
         isImageQuestion: false,
       ),
-
     ];
   }
-
 }

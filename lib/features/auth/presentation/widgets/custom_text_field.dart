@@ -1,20 +1,23 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../../../../core/theme/app_theme.dart';
 
 class CustomTextField extends StatelessWidget {
   final String label;
   final IconData icon;
   final bool isPassword;
-  String? Function(String?)? validator ;
+  String? Function(String?)? validator;
   final TextEditingController? controller;
+  final List<TextInputFormatter>? inputFormatters;
 
-   CustomTextField({
+  CustomTextField({
     super.key,
     required this.label,
     required this.icon,
     this.isPassword = false,
     this.controller,
-     required this.validator,
+    this.inputFormatters,
+    required this.validator,
   });
 
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
@@ -41,6 +44,7 @@ class CustomTextField extends StatelessWidget {
               border: Border.all(color: Colors.grey.shade300),
             ),
             child: TextFormField(
+              inputFormatters: inputFormatters,
               controller: controller,
               obscureText: isPassword,
               validator: validator,

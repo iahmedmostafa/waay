@@ -7,6 +7,8 @@ import '../../../../core/utils/validators/validation.dart';
 import '../../../quiz/presentation/pages/welcome_screen.dart';
 import '../../presentation/widgets/custom_text_field.dart';
 import '../../../quiz/presentation/widgets/custom_button.dart';
+import 'package:flutter/services.dart';
+import '../../../../core/utils/formatters/numeric_formatters.dart';
 
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({super.key});
@@ -18,7 +20,8 @@ class SignUpScreen extends StatefulWidget {
 class _SignUpScreenState extends State<SignUpScreen> {
   final TextEditingController usernameController = TextEditingController();
   final TextEditingController nationalIdController = TextEditingController();
-  final TextEditingController confirmNationalIdController = TextEditingController();
+  final TextEditingController confirmNationalIdController =
+      TextEditingController();
   final _formKey = GlobalKey<FormState>();
   late AuthCubit _authCubit;
 
@@ -94,6 +97,12 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     isPassword: true,
                     controller: nationalIdController,
                     validator: Validator.validateNationalID,
+                    inputFormatters: [
+                      FilteringTextInputFormatter.allow(
+                        RegExp(r'[0-9\u0660-\u0669]'),
+                      ),
+                      ArabicToEnglishNumberFormatter(),
+                    ],
                   ),
                   const SizedBox(height: 16),
 
@@ -112,23 +121,30 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       }
                       return null;
                     },
-
+                    inputFormatters: [
+                      FilteringTextInputFormatter.allow(
+                        RegExp(r'[0-9\u0660-\u0669]'),
+                      ),
+                      ArabicToEnglishNumberFormatter(),
+                    ],
                   ),
                   const SizedBox(height: 32),
 
-
                   BlocConsumer<AuthCubit, AuthState>(
                     listener: (context, state) {
-                      if(state is SignUpError) {
+                      if (state is SignUpError) {
                         ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text(state.message!),backgroundColor: AppTheme.primaryColor,),
+                          SnackBar(
+                            content: Text(state.message!),
+                            backgroundColor: AppTheme.primaryColor,
+                          ),
                         );
-                      }
-                      else if(state is SignUpSuccess) {
+                      } else if (state is SignUpSuccess) {
                         Navigator.pushReplacement(
                           context,
                           MaterialPageRoute(
-                            builder: (context) => WelcomeScreen(userId:state.userId,),
+                            builder: (context) =>
+                                WelcomeScreen(userId: state.userId),
                           ),
                         );
                       }
